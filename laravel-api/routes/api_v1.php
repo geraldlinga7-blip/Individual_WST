@@ -21,13 +21,13 @@ Route::prefix('auth')->group(function () {
 });
 
 // GET /products (list) and GET /products/{product} (one product)
-Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store', 'destroy']);
+Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store', 'destroy'])->middleware('auth:api');
 
 // PUT replaces the whole product (our own method name: replace)
-Route::put('products/{product}', [ProductController::class, 'replace']);
+Route::put('products/{product}', [ProductController::class, 'replace'])->middleware('auth:api');
 
 // PATCH updates only the fields that were sent
-Route::patch('products/{product}', [ProductController::class, 'update']);
+Route::patch('products/{product}', [ProductController::class, 'update'])->middleware('auth:api');
 
 // Authors are read only: list and show
 Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
