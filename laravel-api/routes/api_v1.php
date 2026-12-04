@@ -21,7 +21,7 @@ Route::prefix('auth')->group(function () {
 });
 
 // GET /products (list) and GET /products/{product} (one product)
-Route::apiResource('products', ProductController::class)->only(['index', 'show']);
+Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store']);
 
 // Authors are read only: list and show
 Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
