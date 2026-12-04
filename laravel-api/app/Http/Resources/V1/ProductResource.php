@@ -44,6 +44,8 @@ class ProductResource extends JsonResource
                     'self' => route('authors.show', ['author' => $this->user_id]),
                 ],
             ],
+            // The author object, present only when requested with ?include=author
+            'includes' => new UserResource($this->whenLoaded('author')),
             // Link to this product
             'links' => [
                 'self' => route('products.show', ['product' => $this->id]),
