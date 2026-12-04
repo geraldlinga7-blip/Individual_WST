@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Initialization - PHP Framework</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <span class="logo">PHP Framework</span>
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search lessons and code" class="search-input">
+                    <span class="shortcut">Ctrl K</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="tab-btn active">Laravel</button>
+                <button class="tab-btn">React</button>
+                <button class="theme-toggle">☀️</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Title -->
+            <div class="page-title">
+                <div class="step-number">1</div>
+                <h1>Git Initialization</h1>
+            </div>
+
+            <!-- Lecture Section -->
+            <section class="lecture-section">
+                <div class="section-header">
+                    <span class="icon">📖</span>
+                    <div>
+                        <h2>Lecture</h2>
+                        <p class="subtitle">Concepts and context for this topic.</p>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <p>Git records snapshots of your project (commits). GitHub hosts a remote copy so you can back up and share the work. The usual flow is: change files, stage them (git add), record a snapshot (git commit), and upload it (git push). Committing after each finished topic gives you a safe point to return to if the next topic breaks something.</p>
+                    <p>In this guide every topic ends with a commit pushed to the main branch.</p>
+                </div>
+            </section>
+
+            <!-- Learning Objectives -->
+            <section class="objectives-section">
+                <div class="section-header">
+                    <span class="icon">🎯</span>
+                    <div>
+                        <h2>Learning objectives</h2>
+                        <p class="subtitle">By the end of this topic, you will work through:</p>
+                    </div>
+                </div>
+                <div class="objectives-list">
+                    <div class="objective-item">
+                        <span class="obj-number">1</span>
+                        <span>Check that Git is installed</span>
+                    </div>
+                    <div class="objective-item">
+                        <span class="obj-number">2</span>
+                        <span>Set your name and email (first time only)</span>
+                    </div>
+                    <div class="objective-item">
+                        <span class="obj-number">3</span>
+                        <span>Create an empty GitHub repository</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step-by-step Section -->
+            <section class="steps-section">
+                <div class="section-header">
+                    <span class="icon">💻</span>
+                    <div>
+                        <h2>Step-by-step</h2>
+                        <p class="subtitle">Follow the steps in order. File examples use an editor-style view; commands are shown in a terminal.</p>
+                    </div>
+                </div>
+
+                <!-- Step 1.1 -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <span class="step-label">1.1</span>
+                        <h3>1.1 Check that Git is installed</h3>
+                    </div>
+                    <p class="step-description">Open your terminal and check the installed Git version. If the command is not recognized, install Git from git-scm.com first.</p>
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <span class="terminal-title"><span class="terminal-icon">></span> Terminal</span>
+                            <span class="terminal-type">BASH</span>
+                        </div>
+                        <div class="terminal-body">
+                            <code>git --version</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 1.2 -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <span class="step-label">1.2</span>
+                        <h3>1.2 Set your name and email (first time only)</h3>
+                    </div>
+                    <p class="step-description">Git stamps every commit with a name and an email. Set them once on your computer, using the same email as your GitHub account, then list the configuration to confirm.</p>
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <span class="terminal-title"><span class="terminal-icon">></span> Terminal</span>
+                            <span class="terminal-type">BASH</span>
+                        </div>
+                        <div class="terminal-body">
+                            <code>git config --global user.name "Your Name"</code>
+                            <code>git config --global user.email "your_email@example.com"</code>
+                            <code>git config --global --list</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 1.3 -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <span class="step-label">1.3</span>
+                        <h3>1.3 Create an empty GitHub repository</h3>
+                    </div>
+                    <p class="step-description">The repository is the remote home of your project. Create it on GitHub, then copy its link for Step 4.</p>
+                    <ul class="bullet-list">
+                        <li>On GitHub click New repository, name it (for example laravel-api), and leave it empty: no README, no .gitignore, no license.</li>
+                        <li>Click the green Code button and copy the HTTPS link. You will paste it in Step 4.</li>
+                    </ul>
+                    <div class="info-box">
+                        <p>GitHub repository page: the Code button shows the HTTPS link to copy.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.querySelector('.theme-toggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            themeToggle.textContent = body.classList.contains('light-mode') ? '🌙' : '☀️';
+        });
+
+        // Tab switching functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Search functionality (placeholder)
+        const searchInput = document.querySelector('.search-input');
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                console.log('Search for:', searchInput.value);
+                // Add actual search functionality here
+            }
+        });
+    </script>
+</body>
+</html>
